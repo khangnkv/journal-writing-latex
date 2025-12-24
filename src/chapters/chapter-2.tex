@@ -1,11 +1,46 @@
-\section{Ease of Use}
+\section{Literature Review}
 
-\subsection{Maintaining the Integrity of the Specifications}
+Research on vision-based and AI-driven water quality assessment has drawn on several key research streams, including the development of low-cost analytical devices, the application of artificial intelligence across domains, and domain-specific implementations in water and wastewater systems.
 
-The IEEEtran class file is used to format your paper and style the text. All margins,
-column widths, line spaces, and text fonts are prescribed; please do not
-alter them. You may note peculiarities. For example, the head margin
-measures proportionately more than is customary. This measurement
-and others are deliberate, using specifications that anticipate your paper
-as one part of the entire proceedings, and not as an independent document.
-Please do not revise any of the current designations.
+\subsection{Advances in Low-Cost Analytical Devices}
+
+Early research in this area focused on the development of cost-effective and portable imaging and sensing devices. A notable example is the work of Moonrungsee \textit{et al.}~\cite{b16}, who developed a smartphone-based analyzer for phosphorus detection in soil, achieving a high correlation with laboratory-grade instruments. Similarly, Meng \textit{et al.}~\cite{b17} created a smartphone-based urine analyzer with integrated color correction, ensuring diagnostic accuracy under varying lighting conditions. These studies demonstrated the potential of using camera-equipped mobile devices for in-field, low-cost chemical analysis.
+
+On a broader scale, de Camargo \textit{et al.}~\cite{b5} reviewed a variety of low-cost water quality sensors designed for Internet of Things (IoT)-based monitoring systems. Their work outlined both the technical performance and limitations of such sensors, emphasizing the importance of real-world deployment studies while highlighting ongoing advancements and future research directions.
+
+\subsection{AI-Driven Methods Across Domains}
+
+Rapid advances in artificial intelligence have enabled increasingly accurate and adaptive systems across diverse application domains. Salam \textit{et al.}~\cite{b19} proposed a hybrid deep learning model combining convolutional neural networks (CNNs) with Random Forest and AdaBoost classifiers to improve lung disease classification. Their approach achieved higher accuracy than standalone CNN models, demonstrating the effectiveness of hybrid learning strategies.
+
+Similarly, Alkhalidy \textit{et al.}~\cite{b20} developed a hybrid Vision Transformer (ViT) and CNN model for bladder cancer classification, achieving an accuracy of 99.93\% by synergistically capturing both local image features through CNNs and global contextual relationships via ViT self-attention mechanisms. In the industrial energy domain, Mohammed \textit{et al.}~\cite{b21} applied machine learning and deep learning models—including Random Forest, Gaussian Na\"{\i}ve Bayes, 1D-CNN, and CNN-LSTM—to spectroscopic data from transformer oil, achieving 100\% accuracy in oil health assessment and failure prediction. These approaches demonstrate the potential for AI-driven systems to enable proactive environmental monitoring and pollution control.
+
+\subsection{AI for Water-Specific Applications and Limitations}
+
+Recent studies indicate that low-cost imaging platforms, such as smartphones and consumer-grade cameras, combined with controlled capture protocols and AI-based preprocessing, can achieve high accuracy in visual water quality assessment. Laboratory-based evaluations report accuracies of approximately 97\%, while real-world deployments achieve around 85\%, highlighting strong potential alongside measurable performance degradation in field conditions~\cite{b11}.
+
+Comprehensive reviews of AI applications in water quality monitoring report increasing adoption of machine learning and chemometric workflows, including spectroscopy and image analysis, across drinking water, surface water, and wastewater systems~\cite{b15}. However, these studies consistently identify key limitations, including small or non-diverse datasets, heterogeneous data acquisition procedures, and insufficient reporting of sensor metadata, all of which hinder reproducibility and model transferability. Similarly, surveys focused on wastewater systems emphasize the need for standardized evaluation frameworks, large open datasets, and closer collaboration between AI researchers, plant operators, and regulatory bodies to enable reliable real-world deployment~\cite{b14}.
+
+\subsection{AI Applications in Wastewater Treatment Plants}
+
+Artificial intelligence and machine learning models are increasingly applied to predict and optimize the complex, nonlinear processes within wastewater treatment plants (WWTPs). A primary application involves the prediction of effluent quality parameters to ensure regulatory compliance and improve operational efficiency. Matheri \textit{et al.}~\cite{b22} utilized artificial neural networks (ANNs) to predict trace metal concentrations and chemical oxygen demand (COD), achieving coefficients of determination ($R^2$) between 0.98 and 0.99.
+
+Comparative studies have also explored the effectiveness of different AI techniques for wastewater parameter estimation. Aghdam \textit{et al.}~\cite{b23} reported that Gene Expression Programming (GEP) outperformed multilayer perceptron neural networks and regression tree models in predicting influent five-day biological oxygen demand (BOD$_5$) and COD, with $R^2$ values of 0.784 and 0.861, respectively. A notable advantage of GEP lies in its ability to generate explicit mathematical expressions, mitigating the ``black-box'' limitation common to many AI models.
+
+Model performance is highly dependent on input feature selection and architectural design. Dikmen \textit{et al.}~\cite{b24} demonstrated that ensemble learning models such as Gradient Boosting and XGBoost significantly outperform traditional decision tree models. Their results showed that Gradient Boosting achieved the highest accuracy for total suspended solids (TSS) prediction ($R^2 = 97.53\%$), while XGBoost performed best for COD prediction ($R^2 = 83.41\%$). Hybrid approaches have also been proposed to enhance predictive performance. Sharghi \textit{et al.}~\cite{b25} employed Self-Organizing Maps (SOMs) for input variable clustering prior to ANN modeling, improving effluent BOD prediction accuracy by up to 23\%.
+
+Despite these successes, several challenges remain. A comprehensive review by Wang \textit{et al.}~\cite{b26} highlights issues related to low model interpretability, poor reproducibility, and high data requirements. The opaque nature of ANN-based models complicates interpretability, while the lack of standardized benchmarks and open datasets limits fair comparison and practical adoption.
+
+\subsection{Research Gaps and Contributions}
+
+Although prior studies demonstrate the feasibility of using visual features and machine learning for water quality assessment, several critical research gaps remain. First, there is a lack of standardized theoretical frameworks guiding the development and evaluation of vision-based water quality assessment systems. Such frameworks should provide clear guidelines for experimental design, data acquisition, and processing pipelines to ensure reproducibility and comparability.
+
+Second, the identification of suitable colorimetric water quality indicators—such as chemical oxygen demand (COD)—that can be reliably analyzed using AI remains underexplored, particularly in low-resource, real-world environments. Many existing approaches rely on controlled laboratory conditions or high-end imaging equipment, limiting their practical applicability.
+
+This paper addresses these gaps by proposing a framework to identify colorimetric water quality indicators that are amenable to AI-based analysis within a vision-driven assessment system. The main contributions of this work are as follows:
+\begin{itemize}
+    \item Development of a standardized theoretical framework for vision-based water quality assessment, including a detailed experimental setup.
+    \item Design of a novel data pipeline for preparing visual data for training with machine learning and deep learning models.
+    \item Evaluation of the proposed approach using real-world samples, demonstrating its accuracy, robustness, and cost-effectiveness.
+\end{itemize}
+
+By addressing these research gaps, this work contributes to both the theoretical and practical advancement of vision-based water quality assessment and supports the development of accessible solutions for real-world environmental monitoring.

@@ -1,0 +1,62 @@
+\section{Proposed Approach}
+This section presents a standardized, end-to-end vision-based framework—from controlled experimental acquisition and a modular data pipeline to model training and performance evaluation—designed to map image-derived color features to laboratory COD measurements. The proposed approach links three core components required for reliable vision-based COD estimation: (A) an experimental setup and controlled data acquisition procedures, (B) an image-to-features data pipeline that produces optimized models for tabular inputs, and (C) an evaluation protocol that verifies predictive performance and robustness. Below we describe each component in turn, then explain how the pieces integrate to produce the final, testable regression models used for COD prediction.
+\begin{figure}[htbp]
+    \centerline{\colorbox{white}{\includegraphics[width=\columnwidth]{resources/ch4/Fig 1 Water Quality Assessment Framework.png}}}
+    \caption{Water Quality Assessment Framework}
+    \label{fig:proposed_approach}
+\end{figure}
+
+\subsection{Experimental Setup and Data Acquisiton}
+We begin by defining the controlled imaging environment, sample preparation, and capture metadata required to ensure repeatability and to pair each image with a reliable COD label.
+\begin{figure}[htbp]
+    \centerline{\colorbox{white}{\includegraphics[width=\columnwidth]{resources/ch4/Fig 2 Experimental Setup.png}}}
+    \caption{Experimental Setup}
+    \label{fig:experimental_setup}
+\end{figure}
+The dataset was collected using four distinct COD measurement classes: Ultra Low (UL), Low Range (LR), High Range (HR), and High Range+ (HR+), comprising a total of 54 unique prepared samples. Each class covered a defined set of COD concentrations, including a blank reference sample in every class. The UL class included COD levels of 0, 10, 20, 30, and 40~mg/L; the LR class consisted of 0, 10, 20, 30, 40, 50, 70, 80, 100, 110, 130, 140, and 150~mg/L; the HR class ranged across 0, 20, 30, 40, 50, 70, 80, 100, 110, 120, 130, 140, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 750, 800, 900, and 1000~mg/L; and the HR+ class included 0, 200, 300, 400, 500, 600, 700, 800, 900, and 1000~mg/L. In total, these four classes provided 54 unique COD samples.
+
+For each of the 54 samples, dataset acquisition was performed under three controlled lighting conditions: (i)~laboratory ambient light only, (ii)~added natural sunlight exposure, and (iii)~additional photobox illumination. Each sample was captured under three optical zoom settings (1.0$\times$, 1.5$\times$, and 2.5$\times$). At every zoom level and lighting condition, five still images at different angles and one 15-second video recording were taken. This imaging procedure was repeated consistently for all sample classes.
+
+Overall, the final dataset comprises 2,916 images and videos in total, calculated as:
+\begin{equation}
+    \begin{split}
+        54 \text{ samples} \times (5 \text{ images} + 1 \text{ video}) \\
+        \times 3 \text{ lighting} \times 3 \text{ zoom} = 2{,}916
+    \end{split}
+\end{equation}
+
+
+\subsection{Data Pipeline}
+Building on the acquisition protocol, the data pipeline converts each raw image into a calibrated ROI and structured feature vector through preprocessing, ROI detection, feature extraction, and augmentation—ensuring downstream models receive consistent inputs.
+\subsubsection{Image Processing}
+
+
+The next phase of our methodology focuses on preparing a robust image dataset for model training. Each image in the source dataset was first labeled with its camera orientation (`top-view' or `front-view'). To enhance the diversity of the dataset and improve the generalization capability of our object detection model, we applied a series of data augmentations.
+
+For each training image, three augmented versions were generated. The augmentation pipeline included random cropping (up to 20\% zoom), rotation ($\pm15^\circ$), shearing ($\pm15^\circ$ horizontal and vertical), and adjustments to saturation and brightness (both $\pm20\%$). This process expanded our dataset to 324 training, 36 testing, and 36 validation images. A YOLOv11 model was then trained on this augmented dataset to accurately and automatically localize the water sample within each image, producing a tightly cropped Region of Interest (ROI) for the subsequent data preparation stage.
+\subsubsection{Data Preparation}
+Following the automated cropping of the ROI, the next stage converts the visual data into a structured, quantitative format suitable for supervised learning. For each ROI, we engineered a comprehensive feature vector by analyzing its pixel data in both the RGB and HSV color spaces, the latter being crucial for mitigating the effects of variable lighting conditions.
+
+The extracted features include:
+\begin{itemize}
+    \item \textbf{Statistical Metrics:} Mean and standard deviation for each channel in both RGB and HSV spaces.
+    \item \textbf{Advanced Descriptors:} The dominant RGB color, the skewness of the brightness (V) channel, and a calculated transparency score based on the standard deviation of the V-channel.
+\end{itemize}
+
+These feature vectors were then compiled into a final tabular dataset. Each row represents a single sample, containing the extracted features, the corresponding laboratory-measured COD value (the ground-truth label), and the orientation metadata. This structured dataset serves as the direct input for training and evaluating our regression models.
+\subsubsection{Model Training}
+
+This section details the methodology used to develop a predictive model for Chemical Oxygen Demand (COD) from the engineered feature vectors. The process is comprised of two key stages: the selection of a diverse set of regression models and the automated optimization of their hyperparameters.
+\paragraph{Model Selection}
+To comprehensively address the regression task, a diverse suite of machine learning models was selected, spanning linear models, tree-based ensembles, gradient boosting algorithms, and neural networks. This multi-model approach allows for a thorough comparison of different learning strategies on the unique, color-based feature set. The primary models investigated in this study include:
+\begin{itemize}
+    \item Artificial Neural Network (ANN): A multi-layer perceptron architecture designed to capture complex, non-linear relationships within the feature space, utilizing fully connected layers, modern activation functions, and regularization techniques \cite{b21}.
+    \item Linear Regression: A fundamental statistical model that establishes a linear relationship between the input features and the target variable \cite{b23}. It serves as a crucial baseline for evaluating the performance of more complex models.
+          : A fundamental statistical model that establishes a linear relationship between the input features and the target variable \cite{b23}. It serves as a crucial baseline for evaluating the performance of more complex models.
+    \item Random Forest
+          : An ensemble learning method that constructs a multitude of decision trees during training and outputs the mean prediction of the individual trees, which helps to control overfitting and improve predictive accuracy \cite{b24}.
+    \item XGBoost (Extreme Gradient Boosting)
+          : A highly optimized and scalable implementation of gradient boosting trees, renowned for its performance and speed, incorporating regularization to prevent overfitting \cite{b25}.
+    \item LightGBM (Light Gradient Boosting Machine)
+          : A high-performance gradient boosting framework that utilizes tree-based learning, distinguished by its efficiency and state-of-the-art accuracy on tabular data \cite{b25}.
+\end{itemize}

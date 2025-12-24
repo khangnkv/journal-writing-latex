@@ -5,7 +5,9 @@
     {
       "name": "latexmk",
       // "tools": ["pdflatex", "bibtex","pdflatex", "pdflatex"]
-      "tools": ["latexmk", "copypdf"]
+      "tools": [
+        "latexmk"
+      ]
     }
   ],
   "latex-workshop.latex.outDir": "%DIR%/build",
@@ -37,13 +39,12 @@
     {
       "name": "bibtex",
       "command": "bibtex",
-      "args": ["%OUTDIR%/%DOCFILE%"],
-      "env": { "TEXMFOUTPUT": "%OUTDIR%" }
-    },
-    {
-      "name": "copypdf",
-      "command": "cp",
-      "args": ["%OUTDIR%/%DOCFILE%.pdf", "../"]
+      "args": [
+        "%OUTDIR%/%DOCFILE%"
+      ],
+      "env": {
+        "TEXMFOUTPUT": "%OUTDIR%"
+      }
     }
   ],
   "latex-workshop.view.pdf.invert": 0,

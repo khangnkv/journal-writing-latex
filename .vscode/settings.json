@@ -3,14 +3,22 @@
   "latex-workshop.intellisense.package.enabled": true,
   "latex-workshop.latex.recipes": [
     {
-      "name": "latexmk",
-      // "tools": ["pdflatex", "bibtex","pdflatex", "pdflatex"]
+      "name": "pdflatex x 2",
       "tools": [
-        "latexmk"
+        "pdflatex",
+        "pdflatex"
       ]
     }
   ],
   "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.rootFile.useSubFile": false,
+  "latex-workshop.latex.search.rootFiles.include": [
+    "src/document.tex"
+  ],
+  "latex-workshop.latex.search.rootFiles.exclude": [
+    "**/{references,chapters/**,config/**}.tex"
+  ],
   "latex-workshop.latex.tools": [
     {
       "name": "latexmk",
@@ -30,8 +38,9 @@
       "command": "pdflatex",
       "args": [
         "-synctex=1",
+        "-interaction=nonstopmode",
         "-file-line-error",
-        "--output-dir=%OUTDIR%",
+        "-output-directory=%OUTDIR%",
         "%DOC%"
       ],
       "env": {}

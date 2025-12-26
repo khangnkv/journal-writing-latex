@@ -8,6 +8,9 @@ This section presents a standardized, end-to-end vision-based framework—from c
 
 \subsection{Experimental Setup and Data Acquisiton}
 We begin by defining the controlled imaging environment, sample preparation, and capture metadata required to ensure repeatability and to pair each image with a reliable COD label.
+\subsubsection{Laboratory-Prepared Samples for Model Training}
+
+The primary dataset used for model training and internal validation consisted of chemically prepared wastewater samples with known COD concentrations. All samples were prepared and analyzed under controlled laboratory conditions following standard methods for COD determination. Prior to imaging, COD values were measured using laboratory-grade chemical analysis to ensure accurate ground-truth labeling. These laboratory-prepared samples formed the complete training dataset used for model development and hyperparameter optimization.
 \begin{figure}[htbp]
     \centerline{\colorbox{white}{\includegraphics[width=\columnwidth]{resources/ch4/Fig 2 Experimental Setup.png}}}
     \caption{Experimental Setup}
@@ -17,13 +20,26 @@ The dataset was collected using four distinct COD measurement classes: Ultra Low
 
 For each of the 54 samples, dataset acquisition was performed under three controlled lighting conditions: (i)~laboratory ambient light only, (ii)~added natural sunlight exposure, and (iii)~additional photobox illumination. Each sample was captured under three optical zoom settings (1.0$\times$, 1.5$\times$, and 2.5$\times$). At every zoom level and lighting condition, five still images at different angles and one 15-second video recording were taken. This imaging procedure was repeated consistently for all sample classes.
 
-Overall, the final dataset comprises 2,916 images and videos in total, calculated as:
+Overall, the final dataset for training comprises of 2,916 images and videos in total, calculated as:
 \begin{equation}
     \begin{split}
         54 \text{ samples} \times (5 \text{ images} + 1 \text{ video}) \\
         \times 3 \text{ lighting} \times 3 \text{ zoom} = 2{,}916
     \end{split}
 \end{equation}
+
+\subsubsection{Real-Environment Wastewater Sampling for Unseen Testing}
+
+
+To further evaluate the generalization capability of the trained models under practical operating conditions, an independent set of wastewater samples was collected from the Thammasat University wastewater treatment system. These samples were treated as an unseen test dataset and were not used during model training or validation.
+
+Wastewater samples were collected at multiple stages of the treatment process to capture variations in organic load and visual characteristics. Sampling locations included the influent stream prior to treatment, intermediate treatment units, and the final effluent discharge point. All samples were collected during daytime operating hours to minimize diurnal variability and to ensure consistent imaging conditions.
+
+At each sampling point, wastewater was collected in 1~L sterile high-density polypropylene (HDPE) containers. Samples were transported to the laboratory in insulated containers to limit temperature fluctuations and were stored at 4~$^\circ$C prior to analysis. Visible debris and large suspended solids were removed using standard filtration procedures to ensure consistency with the laboratory-prepared samples while preserving the inherent color characteristics of the wastewater.
+
+COD measurements for the real-environment samples were subsequently performed using the same laboratory procedures as those applied to the controlled dataset. Following chemical analysis, samples were imaged using the identical imaging setup, lighting configurations, and camera parameters described earlier. This ensured that any performance differences could be attributed to sample variability rather than acquisition inconsistencies.
+
+The inclusion of this independent dataset enables a realistic assessment of model robustness and predictive accuracy when applied to wastewater samples collected under operational treatment conditions.
 
 
 \subsection{Data Pipeline}
